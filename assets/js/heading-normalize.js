@@ -1,10 +1,25 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // Post/page titles render as <h2>, nested under the site's own <h1> brand.
-  // Whatever heading level an author starts their content at, its shallowest
-  // heading should land here so it always nests correctly under the title.
-  var TARGET_FLOOR = 3;
-
+  // Normalize each .entry-content block's heading outline so there are no
+  // skipped levels under the surrounding template's heading context:
+  //   - Blog feed (.postindex): post titles are <h2> -> content starts at <h3>
+  //   - Single post/page with visible <h1> title -> content starts at <h2>
+  //   - Single post/page with visible <h2> title -> content starts at <h3>
+  //   - Page with hidetitle: True (empty <header>) -> content starts at <h1>
   document.querySelectorAll(".entry-content").forEach(function (container) {
+    var targetFloor = 1;
+    if (container.closest(".postindex")) {
+      targetFloor = 3;
+    } else {
+      var article = container.closest("article");
+      if (article) {
+        if (article.querySelector("header h1")) {
+          targetFloor = 2;
+        } else if (article.querySelector("header h2")) {
+          targetFloor = 3;
+        }
+      }
+    }
+
     var headings = Array.prototype.slice.call(
       container.querySelectorAll("h1, h2, h3, h4, h5, h6")
     );
@@ -17,7 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
       })
     );
 
-    var offset = TARGET_FLOOR - minLevel;
+    var offset = targetFloor - minLevel;
     if (offset === 0) return;
 
     headings.forEach(function (h) {
