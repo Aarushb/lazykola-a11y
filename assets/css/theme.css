@@ -213,6 +213,35 @@ ul.pager li a,
     color: #bfc2c5;
 }
 
+/* Bootstrap's default .btn-outline-primary (#007bff: 3.98:1 on white) and
+   inline code (#e83e8c: 3.82:1 on white) both fall below WCAG AA 4.5:1.
+   Wiring cards and buttons to the preset tokens also keeps Bootstrap
+   components visually consistent with --site-accent and --site-radius. */
+.card {
+    border-radius: var(--site-radius);
+}
+
+.btn {
+    border-radius: var(--site-radius);
+}
+
+.btn-outline-primary {
+    color: var(--site-accent);
+    border-color: var(--site-accent);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary[aria-pressed="true"] {
+    background-color: var(--site-accent-solid);
+    border-color: var(--site-accent-solid);
+    color: #fff;
+}
+
+code {
+    color: #b0185c;
+}
+
 /* hat tip bootstrap/html5 boilerplate */
 @media print {
     *, *:before, *:after {
@@ -347,6 +376,27 @@ html[dir="rtl"] body {
     body {
         background-color: #121212;
         color: #e4e4e4;
+    }
+
+    .card {
+        background-color: #1c1c22;
+        border-color: #343440;
+        color: #e8e8ed;
+    }
+
+    .text-muted,
+    .card .text-muted {
+        color: #b4b4c0 !important;
+    }
+
+    code {
+        color: #f48fb1;
+    }
+
+    dialog {
+        background-color: #1c1c22;
+        color: #e8e8ed;
+        border-color: #343440;
     }
 
     a {
