@@ -21,6 +21,7 @@
 % if 'main_index' in pagekind:
     ${front_index_header}
 % endif
+<h1 class="sr-only">${title or blog_title|h}</h1>
 % if page_links:
     ${pagination.page_navigation(current_page, page_links, prevlink, nextlink, prev_next_links_reversed)}
 % endif
