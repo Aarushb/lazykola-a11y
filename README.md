@@ -230,5 +230,5 @@ Open a PR adding a link to your site (and, if you want, what preset you used) to
 ---
 
 ## License
-This theme is open-source and licensed under the [MIT License](LICENSE).
+This theme is open-source and licensed under the [Mozilla Public License 2.0](LICENSE). Versions published before the change to MPL-2.0 were released under the MIT License, and those copies stay under it. Parts derived from Nikola and the bundled libraries keep their own licenses, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
