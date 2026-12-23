@@ -9,9 +9,9 @@
     "setup": "node setup.js"
   },
   "dependencies": {
-    "hono": "^4.4.0"
+    "hono": "^4.13.26"
   },
   "devDependencies": {
-    "wrangler": "^4.132.0"
+    "wrangler": "^4.177.0"
   }
 }
